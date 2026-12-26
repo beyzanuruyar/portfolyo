@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TPMS demo</title>
+  <meta name="description" content="TPMS demo: Task and Project Management System for student teams. Interactive demo on Beyzanur Uyar's portfolio.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script>
+    // Set the theme before the first paint so the page does not flash.
+    document.documentElement.dataset.theme = localStorage.getItem("tpms.theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    #demobar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:8px max(16px,env(safe-area-inset-left));background:#2453ff;color:#fff;font:600 14px/1.4 system-ui,sans-serif}
+    #demobar span{flex:1 1 260px}
+    #demobar a,#demobar button{color:#fff;font:inherit;background:#ffffff26;border:0;border-radius:999px;padding:8px 14px;min-height:36px;text-decoration:none;cursor:pointer}
+    #demobar a:hover,#demobar button:hover{background:#ffffff40}
+    #demobar a:focus-visible,#demobar button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+  </style>
+</head>
+<body>
+  <div id="demobar"><span>Demo: changes are saved only in your browser. Log in as demo / demo.</span><button id="demoreset" type="button">Reset demo</button><a href="/">← Back to portfolio</a></div>
+  <div id="app"></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>TPMS needs JavaScript to run.</noscript>
+  <script src="demo-api.js"></script>
+  <script src="views.js"></script>
+  <script src="app.js"></script>
+  <script>document.getElementById("demoreset").addEventListener("click", () => { api.reset(); location.hash = "#/dashboard"; location.reload(); });</script>
+</body>
+</html>
