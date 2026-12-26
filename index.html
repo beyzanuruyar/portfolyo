@@ -50,7 +50,7 @@ nav a:hover,nav a:focus-visible{background:#ffffff24}
 .btn:hover{filter:brightness(1.08)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .note{font-size:13px;color:#cdd7ff;margin-top:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:24px}
 .proj{background:light-dark(#fff,#111a4d);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 2px #0d1b5c0f,0 8px 24px #0d1b5c0d;transition:transform .2s,box-shadow .2s}
 .proj:hover{transform:translateY(-3px);box-shadow:0 2px 4px #0d1b5c14,0 16px 36px #0d1b5c1f}
 .ph{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -123,6 +123,11 @@ footer a{color:#fff}
 .go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none}
 .go:hover{filter:brightness(1.1)}
 .go:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:20px}
+.cert{display:flex;gap:18px;align-items:flex-start;background:light-dark(#fff,#111a4d);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 1px 2px #0d1b5c0f,0 8px 24px #0d1b5c0d}
+.cert h4{font-family:Syne,Inter,sans-serif;font-size:20px;margin:0 0 4px;line-height:1.15}
+.cert .org{margin:0 0 8px}
+.cert p{margin:0;color:var(--mut)}
 .solo{font-size:14px;font-weight:600;color:var(--mut)}
 </style>
 </head>
@@ -269,6 +274,10 @@ footer a{color:#fff}
 <div class="in">
 <h2>Eğitim ve gelişim</h2>
 <ol class="tl" id="tl"></ol>
+<h3 style="font-size:26px;margin:44px 0 18px">Belgeler</h3>
+<div class="certs">
+<article class="cert"><div class="ico" style="background:#2453ff" id="certico"></div><div><h4>Youthpass sertifikası</h4><p class="org">Erasmus+ · Avrupa Birliği</p><p>Erasmus+ gençlik projelerine katılımı ve bu süreçte kazanılan yetkinlikleri belgeleyen, Avrupa genelinde tanınan sertifika.</p></div></article>
+</div>
 </div>
 </section>
 
@@ -293,16 +302,20 @@ footer a{color:#fff}
 {
 const P=[
 {r:'Başkan',o:'Yaşar Üniversitesi YBS Topluluğu',w:'Ekim 2026 – bugün',l:'İzmir',k:'Liderlik',d:'Topluluğun projelerine ve etkinliklerine liderlik ediyor, öğrencileri bir araya getirip iş birlikleri kuruyorum.',g:['Liderlik','Proje yönetimi','İş birliği'],c:'#2453ff',s:'team'},
-{r:'Gönüllü',o:'Cevdet İnci Eğitim Vakfı',w:'Ekim 2026 – bugün',l:'İzmir',k:'Gönüllülük',d:'Vakfın eğitim çalışmalarına gönüllü olarak destek veriyorum.',g:['Gönüllü çalışma','Eğitim'],c:'#ff4f8b',s:'heart'},
-{r:'Stajyer',o:'Datakod Yazılım A.Ş.',w:'Mayıs – Temmuz 2026',l:'İzmir',k:'Staj',d:'Üç aylık gönüllü stajımda programlama ve veri analizi becerilerimi gerçek iş ortamında geliştirdim.',g:['Programlama','Veri analizi'],c:'#0d1b5c',s:'chart'}];
+{r:'Robotik Kodlama Eğitmeni',o:'Cevdet İnci Eğitim Vakfı',w:'Ekim 2026 – bugün',l:'İzmir',k:'Gönüllülük',d:'Vakfın eğitim çalışmalarında çocuklara gönüllü olarak robotik kodlama eğitimi veriyorum; temel kodlama mantığını ve problem çözmeyi uygulamalı etkinliklerle öğretiyorum.',g:['Robotik kodlama','Eğitim','Gönüllü çalışma'],c:'#ff4f8b',s:'bot'},
+{r:'Stajyer',o:'Datakod Yazılım A.Ş.',w:'Mayıs – Temmuz 2026',l:'İzmir',k:'Staj',d:'Üç aylık gönüllü stajımda programlama ve veri analizi becerilerimi gerçek iş ortamında geliştirdim.',g:['Programlama','Veri analizi'],c:'#0d1b5c',s:'chart'},
+{r:'Katılımcı',o:'Erasmus+ Gençlik Projeleri',l:'Uluslararası',k:'Uluslararası proje',d:'Farklı ülkelerden gençlerle yürütülen Erasmus+ projelerinde yer aldım. Kültürlerarası iletişim, ekip çalışması ve uyum becerilerimi geliştirdim; katılımım Youthpass sertifikasıyla belgelendi.',g:['Kültürlerarası iletişim','Ekip çalışması','Youthpass'],c:'#2ee6b6',s:'globe'}];
 const ic={
 team:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 13.6c2.6.2 4.5 2.1 4.5 4.9"/>',
 heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
 chart:'<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+bot:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5M3 12v3M21 12v3"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
+award:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 21l5-3 5 3-1.5-7"/>',
 cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
 pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'};
 const svg=(n,c)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[n]}</svg>`;
-document.getElementById('pg').innerHTML=P.map(p=>`<article class="proj"><div class="ph"><div class="ico" style="background:${p.c}">${svg(p.s,'#fff')}</div><span class="type">${p.k}</span></div><h3>${p.r}</h3><p class="org">${p.o}</p><p class="meta"><span>${svg('cal','currentColor')}${p.w}</span><span>${svg('pin','currentColor')}${p.l}</span></p><p class="desc">${p.d}</p><div class="tags">${p.g.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+document.getElementById('pg').innerHTML=P.map(p=>`<article class="proj"><div class="ph"><div class="ico" style="background:${p.c}">${svg(p.s,'#fff')}</div><span class="type">${p.k}</span></div><h3>${p.r}</h3><p class="org">${p.o}</p><p class="meta">${p.w?`<span>${svg('cal','currentColor')}${p.w}</span>`:''}<span>${svg('pin','currentColor')}${p.l}</span></p><p class="desc">${p.d}</p><div class="tags">${p.g.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
 
 const S=['Veri analizi','Programlama','Yapay zeka','Proje yönetimi','Problem çözme','Analitik düşünme','Gönüllü çalışma','Liderlik'];
 document.getElementById('sk').innerHTML=S.map(x=>`<span>${x}</span>`).join('');
@@ -312,6 +325,7 @@ const T=[
 ['Eğitim','Yapay zeka odaklı veri bilimi eğitimi','Veri bilimi ve yapay zeka uygulamaları üzerine aldığım eğitim.']];
 document.getElementById('tl').innerHTML=T.map(([d,h,p])=>`<li><time>${d}</time><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
 
+document.getElementById('certico').innerHTML=svg('award','#fff');
 const cp=document.getElementById('cp'),cpl=document.getElementById('cpl');
 cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('uyarbeyzanur690@gmail.com');cpl.textContent='Kopyalandı'}catch(e){cpl.textContent='Kopyalanamadı'}setTimeout(()=>cpl.textContent='Kopyala',2000)});
 }
